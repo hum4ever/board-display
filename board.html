@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+}
+
+#ticker {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 64px;
+  font-family: Arial;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div id="ticker"></div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+let text = params.get("msg") || "WELCOME TO PARADISE";
+let color = params.get("color") || "white";
+
+let ticker = document.getElementById("ticker");
+ticker.style.color = color;
+ticker.innerText = text + "   ✦   " + text + "   ✦   ";
+
+let pos = window.innerWidth;
+
+function scrollText() {
+  pos -= 3;
+  ticker.style.left = pos + "px";
+
+  if (pos < -ticker.offsetWidth) {
+    pos = window.innerWidth;
+  }
+}
+
+setInterval(scrollText, 20);
+</script>
+
+</body>
+</html>
